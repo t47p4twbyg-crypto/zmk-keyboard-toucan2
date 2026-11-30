@@ -115,15 +115,22 @@ ZMK_SUBSCRIPTION(widget_battery_status, zmk_usb_conn_state_changed);
 
 // R
 static void set_battery_peripheral_status(struct zmk_widget_screen *widget,
-                               struct battery_peripheral_status_state state) {
+                                          struct battery_peripheral_status_state state) {
 #if IS_ENABLED(CONFIG_USB_DEVICE_STACK)
     widget->state.charging_p = state.usb_present;
 #endif /* IS_ENABLED(CONFIG_USB_DEVICE_STACK) */
 
-    uint8_t level;
-    zmk_split_central_get_peripheral_battery_level(0, &level);
+#if IS_ENABLED(CONFIG_ZMK_SPLIT_ROLE_CENTRAL)
+    uint8_t level = 0;
+    if (zmk_split_central_get_peripheral_battery_level(0, &level) == 0) {
+        widget->state.battery_p = level;
+    } else {
+        widget->state.battery_p = state.level;
+    }
+#else
+    widget->state.battery_p = state.level;
+#endif /* IS_ENABLED(CONFIG_ZMK_SPLIT_ROLE_CENTRAL) */
 
-    widget->state.battery_p = level;
     draw_top(widget->obj, widget->cbuf, &widget->state);
 }
 
@@ -136,9 +143,8 @@ static void battery_peripheral_status_update_cb(struct battery_peripheral_status
 static struct battery_peripheral_status_state battery_peripheral_status_get_state(const zmk_event_t *eh) {
     const struct zmk_peripheral_battery_state_changed *ev = as_zmk_peripheral_battery_state_changed(eh);
 
-
     return (struct battery_peripheral_status_state){
-        .level = ev->state_of_charge,
+        .level = (ev != NULL) ? ev->state_of_charge : 0,
 #if IS_ENABLED(CONFIG_USB_DEVICE_STACK)
         .usb_present = zmk_usb_is_powered(),
 #endif /* IS_ENABLED(CONFIG_USB_DEVICE_STACK) */
@@ -309,4 +315,6 @@ int zmk_widget_screen_init(struct zmk_widget_screen *widget, lv_obj_t *parent) {
 }
 
 lv_obj_t *zmk_widget_screen_obj(struct zmk_widget_screen *widget) { return widget->obj; }
+```[cite: 19]
 
+これを反映して再ビルド・書き込みしたあと、左手側のキー入力や液晶表示に変化が出るか試してみてください。もしこれでも左手側が無反応のままなら、別のウィジェットや `toucan_left.conf` 側を順番に切り分けていきましょう。
