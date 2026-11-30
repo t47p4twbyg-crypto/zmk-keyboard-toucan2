@@ -19,10 +19,20 @@
     };
 
     behaviors {
-        new_behavior: new_behavior {
+        tapp: tapp {
             compatible = "zmk,behavior-hold-tap";
-            label = "NEW_BEHAVIOR";
+            label = "TAPP";
             bindings = <&kp>, <&kp>;
+
+            #binding-cells = <2>;
+            tapping-term-ms = <250>;
+            flavor = "tap-preferred";
+        };
+
+        mouse: mouse {
+            compatible = "zmk,behavior-hold-tap";
+            label = "MOUSE";
+            bindings = <&mkp>, <&mkp>;
 
             #binding-cells = <2>;
             tapping-term-ms = <250>;
@@ -36,7 +46,7 @@
         base {
             display-name = "BASE";
             bindings = <
-&trans  &new_behavior LC(Q) Q  &new_behavior LC(W) W  &new_behavior ESCAPE E  &new_behavior LC(R) R  &new_behavior LC(T) T  &kp Y  &new_behavior NUMBER_1 U  &new_behavior NUMBER_2 I  &new_behavior NUMBER_3 O  &new_behavior PRINTSCREEN P  &trans  &trans  &new_behavior LC(A) A  &new_behavior LC(S) S  &new_behavior LS(F11) D  &new_behavior LC(F) F  &kp G  &kp H  &new_behavior NUMBER_4 J  &new_behavior NUMBER_5 K  &new_behavior NUMBER_6 L  &new_behavior NUMBER_0 MINUS  &trans  &trans  &new_behavior LC(Z) Z  &new_behavior LC(X) X  &new_behavior LC(C) C  &new_behavior LC(V) V  &kp B  &new_behavior LC(N) N  &new_behavior NUMBER_7 M  &new_behavior NUMBER_8 COMMA  &new_behavior NUMBER_9 PERIOD  &new_behavior LS(FSLH) FSLH  &trans  &new_behavior LEFT_CONTROL LEFT_ALT  &new_behavior (LG(TAB)) LG(S)  &kp LEFT_SHIFT  &kp RET  &new_behavior DELETE BACKSPACE  &new_behavior LC(SPACE) SPACE
+&trans  &tapp LC(Q) Q  &tapp LC(W) W  &tapp ESCAPE E  &tapp LC(R) R  &tapp LC(T) T  &kp Y  &tapp NUMBER_1 U  &tapp NUMBER_2 I  &tapp NUMBER_3 O  &tapp PRINTSCREEN P  &trans  &trans  &tapp LC(A) A  &tapp LC(S) S  &tapp LS(F11) D  &tapp LC(F) F  &kp G  &kp H  &tapp NUMBER_4 J  &tapp NUMBER_5 K  &tapp NUMBER_6 L  &tapp NUMBER_0 MINUS  &trans  &trans  &tapp LC(Z) Z  &tapp LC(X) X  &tapp LC(C) C  &tapp LC(V) V  &tapp LG(L) B  &tapp LC(N) N  &tapp NUMBER_7 M  &tapp NUMBER_8 COMMA  &tapp NUMBER_9 PERIOD  &tapp LS(FSLH) FSLH  &trans  &tapp LEFT_CONTROL LEFT_ALT  &tapp (LG(TAB)) LG(S)  &kp LEFT_SHIFT  &kp RET  &tapp DELETE BACKSPACE  &tapp LC(SPACE) SPACE
             >;
         };
 
@@ -64,7 +74,7 @@
         mouse {
             display-name = "MOU";
             bindings = <
-&trans  &trans  &new_behavior LC(PAGE_UP) PAGE_UP  &new_behavior LC(UP_ARROW) UP_ARROW  &new_behavior LC(PAGE_DOWN) PAGE_DOWN  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &new_behavior LC(LEFT_ARROW) LEFT_ARROW  &new_behavior LC(DOWN_ARROW) DOWN_ARROW  &new_behavior LC(RIGHT_ARROW) RIGHT_ARROW  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &new_behavior LC(HOME) HOME  &kp LA(DOWN_ARROW)  &new_behavior LC(END) END  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &mkp MB4  &mkp LCLK  &mkp MB5  &trans  &kp RIGHT_SHIFT  &trans
+&trans  &trans  &tapp LC(PAGE_UP) PAGE_UP  &tapp LC(UP_ARROW) UP_ARROW  &tapp LC(PAGE_DOWN) PAGE_DOWN  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &tapp LC(LEFT_ARROW) LEFT_ARROW  &tapp LC(DOWN_ARROW) DOWN_ARROW  &tapp LC(RIGHT_ARROW) RIGHT_ARROW  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &studio_unlock  &tapp LC(HOME) HOME  &kp LA(DOWN_ARROW)  &tapp LC(END) END  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &mouse MB5 MB4  &mkp LCLK  &kp LEFT_WIN  &trans  &kp RIGHT_SHIFT  &trans
             >;
         };
 
