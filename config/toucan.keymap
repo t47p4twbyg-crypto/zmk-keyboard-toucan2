@@ -74,7 +74,7 @@
         mouse {
             display-name = "MOU";
             bindings = <
-&trans  &trans  &tapp LC(PAGE_UP) PAGE_UP  &tapp LC(UP_ARROW) UP_ARROW  &tapp LC(PAGE_DOWN) PAGE_DOWN  &kp TAB  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &tapp LC(LEFT_ARROW) LEFT_ARROW  &tapp LC(DOWN_ARROW) DOWN_ARROW  &tapp LC(RIGHT_ARROW) RIGHT_ARROW  &kp LC(KP_PLUS)  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &studio_unlock  &tapp LC(HOME) HOME  &kp LA(DOWN_ARROW)  &tapp LC(END) END  &kp LC(KP_MINUS)  &trans  &trans  &trans  &trans  &trans  &trans  &mouse MB5 MB4  &mkp LCLK  &kp LEFT_WIN  &trans  &kp RIGHT_SHIFT  &trans
+&trans  &trans  &tapp LC(PAGE_UP) PAGE_UP  &tapp LC(UP_ARROW) UP_ARROW  &tapp LC(PAGE_DOWN) PAGE_DOWN  &kp TAB  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &kp LEFT_SHIFT  &tapp LC(LEFT_ARROW) LEFT_ARROW  &tapp LC(DOWN_ARROW) DOWN_ARROW  &tapp LC(RIGHT_ARROW) RIGHT_ARROW  &kp LC(KP_PLUS)  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &studio_unlock  &tapp LC(HOME) HOME  &kp LA(DOWN_ARROW)  &tapp LC(END) END  &kp LC(KP_MINUS)  &trans  &trans  &trans  &trans  &trans  &trans  &mouse MB5 MB4  &mkp LCLK  &kp LEFT_WIN  &trans  &trans  &trans
             >;
         };
 
