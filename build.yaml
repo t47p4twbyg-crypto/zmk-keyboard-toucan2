@@ -9,6 +9,7 @@ include:
 
   - board: seeeduino_xiao_ble
     shield: toucan_dongle prospector_adapter
+    cmake-args: -DCONFIG_ZMK_POINTING=y -DCONFIG_ZMK_MOUSE=y
 
   - board: seeeduino_xiao_ble
     shield: settings_reset
