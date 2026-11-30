@@ -83,5 +83,3 @@
 &trackpad_split {
     device = <&tps43_trackpad>;
 };
-```[cite: 19]
-
