@@ -55,7 +55,7 @@
         rst-gpios = <&gpio1 14 GPIO_ACTIVE_HIGH>;
         rdy-gpios = <&gpio0 2 GPIO_ACTIVE_HIGH>;
 
-        enable-power-management;
+        // enable-power-management;
         // idle-sleep; // provides maximal power savings but when ZMK is idle (i.e. you haven't used keyboard in 30secs) the touchpad will not work.  not recommended.
         // timeout-lp1 = <3>; // 60s timeout before entering lp2 state (20 secs per unit) (default was 20s)
         report-rate-lp2 = <640>; // 640ms report rate in LP2 state means 55uA draw rather than default 160ms 174uA draw
@@ -83,3 +83,12 @@
 &trackpad_split {
     device = <&tps43_trackpad>;
 };
+```[cite: 19]
+
+### 確認手順
+
+1. `toucan_right.overlay` を上記の内容に更新してプッシュし、GitHub Actions のビルド完了を待ちます[cite: 19]。
+2. 生成されたアーティファクトから右手側用の `.uf2` を取り出し、右手側マイコンへ書き込みます。
+3. トラックパッドを動かして、カーソル移動やスクロールに反応するか確認します。
+
+これで反応が出るか試してみてください。もし変わらない場合は、トラックパッド側の接続・はんだ・ピン接触もあわせて確認しましょう。
