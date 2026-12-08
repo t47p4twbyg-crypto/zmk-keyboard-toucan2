@@ -59,22 +59,19 @@ static void draw_top(lv_obj_t *widget, lv_color_t cbuf[], const struct status_st
     lv_obj_t *canvas = lv_obj_get_child(widget, 0);
     fill_background(canvas);
 
-    if (is_sleep_screen_active()) {
-        draw_sleep_screen(canvas);
-        return;
-    }
-
-    // Draw widgets
-    draw_output_status(canvas, state);
-    #if defined(CONFIG_TOUCAN_STATUS_SCREEN) && CONFIG_TOUCAN_STATUS_SCREEN == 2
-    draw_chart_status(canvas, state);
-    #endif
-    draw_layer_status(canvas, state);
-    draw_profile_status(canvas, state);
-    draw_battery_status(canvas, state);
-    draw_battery_peripheral_status(canvas, state);
+    draw_sleep_screen(canvas);
+    return;
 }
+```[cite: 12]
 
+※ビルド時に `draw_output_status` などの「使われていない関数」警告が出ることはありますが、エラーで止まらなければそのまま `.uf2` を書き込んで確認できます[cite: 12]。
+
+<ElicitationsGroup message="変更後の状態に合わせて次を選べます：">
+  <Elicitation label="ビルドエラーが出た" query="screen.c を書き換えたらビルドエラーが出ました。ログの見方を教えてください。"/>
+  <Elicitation label="まだ横縞のまま" query="screen.c を書き換えて書き込んだのに、まだ横縞のままです。"/>
+  <Elicitation label="表示できた" query="起動直後からロゴが表示されました。ありがとうございます。"/>
+</ElicitationsGroup>
+    
 /**
  * Battery status
  **/
