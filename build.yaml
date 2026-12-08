@@ -13,12 +13,3 @@ include:
 
   - board: seeeduino_xiao_ble
     shield: settings_reset
-```[cite: 12]
-
-※もしビルド時に `nice_view_gem` が見つからないエラーが出る場合は、`boards/shields/nice_view_gem/nice_view_gem.zmk.yml` にシールド名（`nice_view_gem`）が定義されているか確認してください[cite: 12]。
-
-<ElicitationsGroup message="変更後の結果に合わせて選んでください：">
-  <Elicitation label="表示できた" query="build.yaml を nice_view_gem に変えて書き込んだら、ロゴが表示されました！"/>
-  <Elicitation label="ビルドエラーが出た" query="build.yaml を nice_view_gem に変えたらビルドエラーが出ました。ログを確認したいです。"/>
-  <Elicitation label="まだ砂嵐のまま" query="build.yaml を変えて書き込んだのに、まだ砂嵐のままです。"/>
-</ElicitationsGroup>
