@@ -314,4 +314,5 @@ int zmk_widget_screen_init(struct zmk_widget_screen *widget, lv_obj_t *parent) {
 lv_obj_t *zmk_widget_screen_obj(struct zmk_widget_screen *widget) { return widget->obj; }
 ```[cite: 19]
 
+    
 これを反映して再ビルド・書き込みしたあと、左手側のキー入力や液晶表示に変化が出るか試してみてください。もしこれでも左手側が無反応のままなら、別のウィジェットや `toucan_left.conf` 側を順番に切り分けていきましょう。
